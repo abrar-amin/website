@@ -352,13 +352,13 @@
     };
   });
 
-  /** @param {MouseEvent} e */
+  /** @param {PointerEvent} e */
   function handleMouseDown(e) {
     isDragging = true;
     lastMouse = { x: e.clientX, y: e.clientY };
   }
 
-  /** @param {MouseEvent} e */
+  /** @param {PointerEvent} e */
   function handleMouseMove(e) {
     if (!isDragging || !world) return;
     world.rotation.y += (e.clientX - lastMouse.x) * 0.005;
@@ -404,15 +404,16 @@
 <div
   class="exoplanet-container"
   bind:this={container}
-  on:mousedown={handleMouseDown}
-  on:mousemove={handleMouseMove}
-  on:mouseup={handleMouseUp}
-  on:mouseleave={handleMouseUp}
+  on:pointerdown={handleMouseDown}
+  on:pointermove={handleMouseMove}
+  on:pointerup={handleMouseUp}
+  on:pointerleave={handleMouseUp}
+  on:pointercancel={handleMouseUp}
   role="img"
   aria-label="Interactive 3D view of Neptune, with the Sun as it appears from Neptune"
   tabindex="0"
 ></div>
-<div class="fx-label">fx {fxIndex + 1}/{EFFECTS.length} {EFFECTS[fxIndex].name}  [← →]</div>
+<button class="fx-label" on:click={() => { stepFx(1); startFxTimer(); }}>fx {fxIndex + 1}/{EFFECTS.length} {EFFECTS[fxIndex].name}  <span class="keys">[← →]</span><span class="tap">[tap]</span></button>
 
 <style>
   .exoplanet-container {
@@ -420,16 +421,38 @@
     height: 100%;
     cursor: grab;
     background: #000;
+    /* Touch: drags turn the planet instead of scrolling */
+    touch-action: none;
   }
 
   .fx-label {
     position: absolute;
     left: 1rem;
-    bottom: 0.75rem;
+    bottom: 0.25rem;
     font-size: 12px;
     color: #7f8a99;
     white-space: pre;
-    pointer-events: none;
+    /* Plain text look, but tappable: phones have no arrow keys */
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .tap {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .keys {
+      display: none;
+    }
+
+    .tap {
+      display: inline;
+    }
   }
 
   .exoplanet-container:active {

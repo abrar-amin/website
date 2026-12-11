@@ -126,6 +126,9 @@
     position: absolute;
     width: 33px;
     height: 33px;
+    /* Shrinks with the plot on phones, staying a whole number of screen pixels per sprite pixel */
+    width: round(2.36em, 11px);
+    height: round(2.36em, 11px);
     transform: translate(-50%, -50%);
   }
 

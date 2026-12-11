@@ -120,19 +120,29 @@
       370px 370px #fff, 470px 570px #fff, 570px 270px #fff;
   }
 
+  /* Exactly one screen tall: the planet takes whatever height the text and curve leave */
   .page {
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
   }
 
   /* Planet section below the text; part of the normal page flow */
   .hero {
     position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .planet {
     position: relative;
-    height: 75vh;
+    flex: 1;
+    min-height: 0;
     overflow: hidden;
   }
 
@@ -147,6 +157,7 @@
   }
 
   .content {
+    width: 100%;
     max-width: 65ch;
     margin: 0 auto;
     padding: 3rem 2rem 6rem;
@@ -281,21 +292,17 @@
   }
 
   @media (max-width: 768px) {
-    .planet {
-      height: 55vh;
-    }
-
     /* Phones: planet is centered, so the curve goes underneath it.
        60 braille cells wide, each ~0.6em. */
     .transit {
       position: static;
       transform: none;
-      padding: 1rem 1.5rem 3rem;
+      padding: 1rem 1.5rem 1.5rem;
       font-size: min(14px, calc((100vw - 3rem) / 60 / 0.6));
     }
 
     .content {
-      padding: 2rem 1.5rem 4rem;
+      padding: 2rem 1.5rem 1rem;
     }
 
     header {
